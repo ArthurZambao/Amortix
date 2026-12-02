@@ -1,0 +1,19 @@
+spring:
+  datasource:
+    url: ${SPRING_DATASOURCE_URL}
+    username: ${SPRING_DATASOURCE_USERNAME}
+    password: ${SPRING_DATASOURCE_PASSWORD}
+  jpa:
+    show-sql: false
+  docker:
+    compose:
+      enabled: false
+
+logging:
+  level:
+    br.com.arthurzambao.financiamento: INFO
+    root: WARN
+
+financiamento:
+  jwt:
+    secret: ${JWT_SECRET}

@@ -1,0 +1,16 @@
+spring:
+  datasource:
+    url: jdbc:postgresql://${POSTGRES_HOST:localhost}:${POSTGRES_PORT:5432}/${POSTGRES_DB:financiamento}
+    username: ${POSTGRES_USER:financiamento}
+    password: ${POSTGRES_PASSWORD:financiamento}
+  jpa:
+    show-sql: true
+  docker:
+    compose:
+      enabled: true
+      file: compose.yaml
+
+logging:
+  level:
+    br.com.arthurzambao.financiamento: DEBUG
+    org.hibernate.SQL: DEBUG
