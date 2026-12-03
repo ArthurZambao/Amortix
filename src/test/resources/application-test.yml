@@ -1,0 +1,19 @@
+spring:
+  jpa:
+    hibernate:
+      ddl-auto: validate
+    open-in-view: false
+  flyway:
+    enabled: true
+  docker:
+    compose:
+      enabled: false
+
+financiamento:
+  mora:
+    percentual-multa: 0.02
+    percentual-juros-mensal: 0.01
+  jwt:
+    issuer: financiamento-api-test
+    expiracao-minutos: 60
+    secret: chave-secreta-teste-com-pelo-menos-256-bits-para-hs256
