@@ -10,6 +10,7 @@ import java.util.Objects;
 import java.util.UUID;
 
 import org.hibernate.envers.Audited;
+import org.hibernate.envers.RelationTargetAuditMode;
 
 import br.com.arthurzambao.financiamento.amortizacao.dominio.ParcelaCalculada;
 import br.com.arthurzambao.financiamento.amortizacao.dominio.SistemaAmortizacao;
@@ -46,6 +47,7 @@ public class Contrato {
 
 	@ManyToOne(fetch = FetchType.LAZY, optional = false)
 	@JoinColumn(name = "cliente_id", nullable = false)
+	@Audited(targetAuditMode = RelationTargetAuditMode.NOT_AUDITED)
 	private Cliente cliente;
 
 	@Column(name = "valor_contratado", nullable = false, precision = 19, scale = 2)
